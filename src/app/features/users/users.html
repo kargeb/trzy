@@ -1,0 +1,49 @@
+<p>users works!</p>
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="form-field">
+    <label>Name</label>
+    <input formControlName="name" type="text" />
+  </div>
+  <div class="form-field">
+    <label>age</label>
+    <input formControlName="age" type="number" />
+  </div>
+  <select formControlName="permissions">
+    <option [value]="this.permissions.ADMIN">
+      {{ this.permissions.ADMIN }}
+    </option>
+    <option [value]="this.permissions.READ">
+      {{ this.permissions.READ }}
+    </option>
+    <option [value]="this.permissions.WRITE">
+      {{ this.permissions.WRITE }}
+    </option>
+  </select>
+
+  <div class="form-field">
+    <label>Is active</label>
+    <input type="checkbox" id="vehicle1" formControlName="isActive" />
+  </div>
+
+  <div formArrayName="assets">
+    <button (click)="addAsset()">+ Add asset</button>
+    @for (control of assets.controls; track $index) {
+      <div [formGroupName]="$index">
+        <div class="form-field">
+          <label>type</label>
+          <input type="text" formControlName="type" />
+        </div>
+        <div class="form-field">
+          <label>quantity</label>
+          <input type="number" formControlName="quantity" />
+        </div>
+      </div>
+      <button (click)="deleteAsset($index)">- Remove asset</button>
+    }
+  </div>
+
+  <button type="submit">Submit</button>
+</form>
+
+{{ showForm() }}
